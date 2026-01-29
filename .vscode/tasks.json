@@ -1,0 +1,25 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Build",
+        "type": "shell",
+        "command": "bash",
+        "args": [
+            "-c",
+            "mkdir -p \"${workspaceFolder}/build\" && clang -std=c11 -I \"${workspaceFolder}/include\" -c \"${workspaceFolder}/include/glad/glad.c\" -o \"${workspaceFolder}/build/glad.o\" && clang++ -std=c++17 -I \"${workspaceFolder}/header\" -I \"${workspaceFolder}/src\" -I \"${workspaceFolder}/include\" -I \"/opt/homebrew/include\" -I \"/opt/homebrew/include/GLFW\" ${workspaceFolder}/src/app/*.cpp ${workspaceFolder}/src/core/*.cpp ${workspaceFolder}/src/gl/*.cpp ${workspaceFolder}/src/scene/*.cpp ${workspaceFolder}/src/graphics/*.cpp \"${workspaceFolder}/build/glad.o\" -L \"/opt/homebrew/lib\" -lglfw -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo -o \"${workspaceFolder}/build/app\""
+        ],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": ["$gcc"]
+      },
+      {
+        "label": "Run",
+        "type": "shell",
+        "command": "${workspaceFolder}/build/app",
+        "group": "build"
+      }
+    ]
+  }
